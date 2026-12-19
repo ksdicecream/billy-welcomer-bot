@@ -22,7 +22,7 @@ const app = new App({
         message.subtype === 'file_share' ||
         message.subtype === 'thread_broadcast'
         ) {
-            await say(`mrrp!!`);
+            await say(`snep!!`);
         }
     });
 
@@ -40,7 +40,7 @@ const app = new App({
     app.command('/billy-meow', async ({ command, ack, respond }) => {
         await ack();
 
-        await respond(`${command.text}`);
+        await respond(`mrrp!!`);
     });
 
     await app.start(process.env.PORT || 3000);
