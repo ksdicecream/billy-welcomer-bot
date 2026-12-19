@@ -1,16 +1,11 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
-import { VercelReceiver } from "@vercel/slack-bolt";
 
 config();
-
-const receiver = new VercelReceiver();
 
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
-    receiver,
-    deferInitialization: true,
 });
 
 app.event('member_joined_channel', async ({ event, say }) => {
@@ -53,4 +48,7 @@ app.command('/billy-meow', async ({ command, ack, respond }) => {
     await respond(`mrrp!!`);
 });
 
-export default { fetch: receiver.fetch };
+(async () => {
+  await app.start(process.env.PORT || 3000);
+  app.logger.info('Bolt app is running!');
+})();
