@@ -11,8 +11,36 @@ const app = new App({
 (async () => {
     app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`<@${event.user}> heya!! welcome to my channel!!`)
+            await say(`<@${event.user}> heya!! welcome to my channel!!`);
         }
+    });
+
+    app.message('snep', async ({ message, say }) => {
+        if(
+        message.subtype === undefined ||
+        message.subtype === 'bot_message' ||
+        message.subtype === 'file_share' ||
+        message.subtype === 'thread_broadcast'
+        ) {
+            await say(`mrrp!!`);
+        }
+    });
+
+    app.message(':cat-lurk:', async ({ message, say }) => {
+        if(
+        message.subtype === undefined ||
+        message.subtype === 'bot_message' ||
+        message.subtype === 'file_share' ||
+        message.subtype === 'thread_broadcast'
+        ) {
+            await say(`:cat-lurk:`);
+        }
+    });
+
+    app.command('/billy-meow', async ({ command, ack, respond }) => {
+        await ack();
+
+        await respond(`${command.text}`);
     });
 
     await app.start(process.env.PORT || 3000);
